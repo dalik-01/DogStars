@@ -1,1 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход и регистрация — DogStars</title>
+<meta name="description" content="Войдите в личный кабинет DogStars или создайте новый аккаунт, чтобы начать обучение вашей собаки.">
+<style>
+  :root{
+    --bg:#FFFBF5;
+    --surface:#FFFFFF;
+    --ink:#1F2933;
+    --muted:#6B7A8F;
+    --brand:#FF7A45;
+    --brand-dark:#E85F2A;
+    --accent:#0E9594;
+    --accent-soft:#E3F4F3;
+    --line:#EDE3D9;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,41,51,.08);
+    --max:1140px;
+  }
 
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0 0 .5em;line-height:1.15;letter-spacing:-.02em;}
+  p{margin:0 0 1em;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px;}
+
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;border:0;
+    font-size:1rem;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.35);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,122,69,.42);}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Хедер (упрощенный) ---------- */
+  header {
+    padding: 20px 0;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;width:fit-content;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),#FFB347);
+    display:grid;place-items:center;font-size:1.15rem;
+    box-shadow:0 6px 14px rgba(255,122,69,.35);
+  }
+
+  /* ---------- Основной контент (Авторизация) ---------- */
+  .auth-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Фоновые пятна */
+  .auth-section::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(255,122,69,.15),transparent 70%);
+    border-radius:50%;pointer-events:none;z-index:0;
+  }
+  .auth-section::after{
+    content:"";position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(14,149,148,.12),transparent 70%);
+    border-radius:50%;pointer-events:none;z-index:0;
+  }
+
+  .auth-card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(31, 41, 51, 0.08);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Табы */
+  .auth-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .auth-tab {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #FFF9F4;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .auth-tab:hover {
+    color: var(--ink);
+  }
+  .auth-tab.active {
+    background: var(--surface);
+    color: var(--brand);
+    box-shadow: inset 0 -3px 0 var(--brand);
+  }
+
+  /* Формы */
+  .auth-form {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .auth-form.hidden {
+    display: none;
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .form-header h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .form-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .input-wrapper .icon {
+    position: absolute;
+    left: 16px;
+    font-size: 1.1rem;
+    pointer-events: none;
+  }
+  .form-control {
+    width: 100%;
+    padding: 14px 16px 14px 44px; /* Отступ слева для иконки */
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: #FCFAF7;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .form-control:focus {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 122, 69, 0.1);
+  }
+  .form-control::placeholder {
+    color: #A0AAB5;
+  }
+
+  /* Разделитель внутри формы (Собака) */
+  .form-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 10px 0;
+  }
+  .form-divider::before,
+  .form-divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  .form-divider::before { margin-right: 10px; }
+  .form-divider::after { margin-left: 10px; }
+
+  /* Дополнительные опции */
+  .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .checkbox-label input {
+    accent-color: var(--brand);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .forgot-link {
+    color: var(--brand);
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+  .forgot-link:hover {
+    color: var(--brand-dark);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.05rem;
+    margin-top: 10px;
+  }
+
+  .auth-footer {
+    text-align: center;
+    padding: 0 32px 32px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .auth-footer a {
+    color: var(--brand);
+    font-weight: 700;
+  }
+  .auth-footer a:hover {
+    color: var(--brand-dark);
+  }
+
+  /* ---------- Футер ---------- */
+  footer{
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 560px){
+    .auth-card {
+      border-radius: 20px;
+    }
+    .auth-form {
+      padding: 24px 20px;
+    }
+    .auth-tab {
+      padding: 16px;
+      font-size: 1rem;
+    }
+    .auth-footer {
+      padding: 0 20px 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Упрощенный хедер для страницы авторизации -->
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">🐾</span>
+      DogStars
+    </a>
+  </div>
+</header>
+
+<!-- Секция с формой -->
+<main class="auth-section">
+  <div class="auth-card">
+    
+    <!-- Переключатель Вход / Регистрация -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login">Вход</button>
+      <button class="auth-tab" id="tab-register">Регистрация</button>
+    </div>
+
+    <!-- ФОРМА ВХОДА -->
+    <form class="auth-form" id="form-login" onsubmit="event.preventDefault(); alert('Вход выполнен! (Демо-режим)');">
+      <div class="form-header">
+        <h2>С возвращением!</h2>
+        <p>Продолжите обучение вашей собаки</p>
+      </div>
+
+      <div class="form-group">
+        <label for="login-email">E-mail</label>
+        <div class="input-wrapper">
+          <span class="icon">✉️</span>
+          <input type="email" id="login-email" class="form-control" placeholder="example@mail.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Пароль</label>
+        <div class="input-wrapper">
+          <span class="icon">🔒</span>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox"> Запомнить меня
+        </label>
+        <a href="#" class="forgot-link">Забыли пароль?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-submit">Войти в аккаунт</button>
+    </form>
+
+    <!-- ФОРМА РЕГИСТРАЦИИ (Изначально скрыта) -->
+    <form class="auth-form hidden" id="form-register" onsubmit="event.preventDefault(); alert('Аккаунт успешно создан! (Демо-режим)');">
+      <div class="form-header">
+        <h2>Создать аккаунт</h2>
+        <p>Начните заниматься с собакой уже сегодня</p>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-name">Ваше имя</label>
+        <div class="input-wrapper">
+          <span class="icon">👤</span>
+          <input type="text" id="reg-name" class="form-control" placeholder="Иван Иванов" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email">E-mail</label>
+        <div class="input-wrapper">
+          <span class="icon">✉️</span>
+          <input type="email" id="reg-email" class="form-control" placeholder="example@mail.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Пароль</label>
+        <div class="input-wrapper">
+          <span class="icon">🔒</span>
+          <input type="password" id="reg-password" class="form-control" placeholder="Минимум 8 символов" minlength="8" required>
+        </div>
+      </div>
+
+      <div class="form-divider">Данные о вашей собаке</div>
+
+      <div class="form-group">
+        <label for="reg-dog-name">Кличка собаки</label>
+        <div class="input-wrapper">
+          <span class="icon">🐶</span>
+          <input type="text" id="reg-dog-name" class="form-control" placeholder="Например, Бублик" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-dog-breed">Порода</label>
+        <div class="input-wrapper">
+          <span class="icon">🦴</span>
+          <input type="text" id="reg-dog-breed" class="form-control" placeholder="Например, Корги" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-submit">Зарегистрироваться</button>
+      
+      <p class="checkbox-label" style="font-size:0.8rem; margin-top:10px; justify-content:center;">
+        Регистрируясь, вы соглашаетесь с условиями сервиса
+      </p>
+    </form>
+
+    <div class="auth-footer" id="footer-text">
+      Нет аккаунта? <a href="#" id="link-to-register">Зарегистрироваться</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © 2025 DogStars. Все права защищены.
+</footer>
+
+<script>
+  // Получаем элементы
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  const formLogin = document.getElementById('form-login');
+  const formRegister = document.getElementById('form-register');
+  const footerText = document.getElementById('footer-text');
+  const linkToRegister = document.getElementById('link-to-register');
+
+  // Функция переключения на форму Входа
+  function showLogin() {
+    tabLogin.classList.add('active');
+    tabRegister.classList.remove('active');
+    formLogin.classList.remove('hidden');
+    formRegister.classList.add('hidden');
+    footerText.innerHTML = 'Нет аккаунта? <a href="#" id="link-to-register">Зарегистрироваться</a>';
+    attachFooterLink();
+  }
+
+  // Функция переключения на форму Регистрации
+  function showRegister() {
+    tabRegister.classList.add('active');
+    tabLogin.classList.remove('active');
+    formRegister.classList.remove('hidden');
+    formLogin.classList.add('hidden');
+    footerText.innerHTML = 'Уже есть аккаунт? <a href="#" id="link-to-login">Войти</a>';
+    attachFooterLink();
+  }
+
+  // Навешиваем события на табы
+  tabLogin.addEventListener('click', showLogin);
+  tabRegister.addEventListener('click', showRegister);
+
+  // Обработка ссылки в футере формы
+  function attachFooterLink() {
+    const newLinkToReg = document.getElementById('link-to-register');
+    const newLinkToLogin = document.getElementById('link-to-login');
+    
+    if (newLinkToReg) {
+      newLinkToReg.addEventListener('click', (e) => {
+        e.preventDefault();
+        showRegister();
+      });
+    }
+    if (newLinkToLogin) {
+      newLinkToLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        showLogin();
+      });
+    }
+  }
+  
+  // Инициализация при загрузке
+  attachFooterLink();
+</script>
+
+</body>
+</html>
