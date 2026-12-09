@@ -69,7 +69,7 @@
     display:grid;place-items:center;font-size:1.15rem;
     box-shadow:0 6px 14px rgba(255,122,69,.35);
   }
-  .nav-links{display:flex;gap:28px;font-size:.95rem;font-weight:600;color:var(--muted);}
+  .nav-links{display:flex;gap:24px;font-size:.95rem;font-weight:600;color:var(--muted);}
   .nav-links a{transition:color .15s ease;position:relative;}
   .nav-links a:hover{color:var(--ink);}
   .nav-links a::after{
@@ -341,22 +341,21 @@
 <!-- ============ ХЕДЕР ============ -->
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo">
+    <a href="index.html" class="logo">
       <span class="logo-mark">🐾</span>
       DogStars
     </a>
 
     <nav class="nav-links">
-      <a href="#features">Почему мы</a>
-      <a href="#how">Как это работает</a>
+      <a href="online-learning.html">Онлайн-обучение</a>
+      <a href="psychology.html">Отдых и психология</a>
       <a href="#courses">Программы</a>
       <a href="#reviews">Отзывы</a>
-      <a href="#faq">Вопросы</a>
     </nav>
 
     <div class="nav-cta">
-      <a href="#courses" class="btn btn-ghost">Программы</a>
-      <a href="#start" class="btn btn-primary">Начать бесплатно</a>
+      <a href="login.html" class="btn btn-ghost">Войти</a>
+      <a href="login.html" class="btn btn-primary">Начать бесплатно</a>
       <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -364,12 +363,11 @@
   </div>
 
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#features">Почему мы</a>
-    <a href="#how">Как это работает</a>
+    <a href="online-learning.html">Онлайн-обучение</a>
+    <a href="psychology.html">Отдых и психология</a>
     <a href="#courses">Программы</a>
     <a href="#reviews">Отзывы</a>
-    <a href="#faq">Вопросы</a>
-    <a href="#start" class="btn btn-primary">Начать бесплатно</a>
+    <a href="login.html" class="btn btn-primary">Войти / Регистрация</a>
   </div>
 </header>
 
@@ -385,7 +383,7 @@
         — в удобное время.
       </p>
       <div class="hero-actions">
-        <a href="#start" class="btn btn-primary">Попробовать бесплатно →</a>
+        <a href="login.html" class="btn btn-primary">Попробовать бесплатно →</a>
         <a href="#how" class="btn btn-ghost">Как это работает</a>
       </div>
       <div class="hero-stats">
@@ -491,7 +489,7 @@
         <div class="card-body">
           <p>Фундамент послушания: контакт с хозяином, имя, «сидеть», «лежать», «ко мне», «рядом». Идеально для щенков и собак без подготовки.</p>
           <div class="tags"><span class="tag">8 уроков</span><span class="tag">3 недели</span><span class="tag">с нуля</span></div>
-          <a href="#start" class="card-link">Начать курс →</a>
+          <a href="login.html" class="card-link">Начать курс →</a>
         </div>
       </article>
 
@@ -503,7 +501,7 @@
         <div class="card-body">
           <p>Тянет поводок, лает на других собак, подбирает с земли? Разбираем типичные уличные проблемы и учимся гулять спокойно.</p>
           <div class="tags"><span class="tag">10 уроков</span><span class="tag">4 недели</span><span class="tag">коррекция</span></div>
-          <a href="#start" class="card-link">Начать курс →</a>
+          <a href="login.html" class="card-link">Начать курс →</a>
         </div>
       </article>
 
@@ -515,7 +513,7 @@
         <div class="card-body">
           <p>«Дай лапу», «ползи», «крутись», апорт и поиск предметов. Отличный способ укрепить контакт и занять собаку дома.</p>
           <div class="tags"><span class="tag">12 уроков</span><span class="tag">для всех</span><span class="tag">весело</span></div>
-          <a href="#start" class="card-link">Начать курс →</a>
+          <a href="login.html" class="card-link">Начать курс →</a>
         </div>
       </article>
     </div>
@@ -595,7 +593,7 @@
     <div class="cta">
       <h2>Начните заниматься уже сегодня</h2>
       <p>Первый блок уроков и тест-программа — бесплатно. Без карты и обязательств.</p>
-      <form class="cta-form" onsubmit="event.preventDefault(); this.reset(); alert('Спасибо! Проверьте почту — мы отправили доступ к первым урокам.');">
+      <form class="cta-form" onsubmit="event.preventDefault(); window.location.href='login.html';">
         <input type="email" placeholder="Ваш e-mail" required aria-label="Ваш e-mail">
         <button type="submit" class="btn btn-primary">Получить доступ</button>
       </form>
@@ -609,16 +607,16 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="#" class="logo"><span class="logo-mark">🐾</span> DogStars</a>
+        <a href="index.html" class="logo"><span class="logo-mark">🐾</span> DogStars</a>
         <p>Помогаем владельцам собак выстраивать спокойные и доверительные отношения с питомцем — без насилия и стресса.</p>
       </div>
       <div>
         <h4>Обучение</h4>
         <div class="foot-links">
+          <a href="online-learning.html">Онлайн-обучение</a>
+          <a href="psychology.html">Отдых и психология</a>
           <a href="#courses">Базовый курс</a>
-          <a href="#courses">Прогулка без проблем</a>
           <a href="#courses">Трюки и игры</a>
-          <a href="#how">Как это работает</a>
         </div>
       </div>
       <div>
@@ -627,7 +625,7 @@
           <a href="#features">Почему мы</a>
           <a href="#reviews">Отзывы</a>
           <a href="#faq">Вопросы</a>
-          <a href="#start">Контакты</a>
+          <a href="login.html">Войти в кабинет</a>
         </div>
       </div>
       <div>
