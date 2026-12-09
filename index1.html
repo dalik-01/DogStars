@@ -141,12 +141,26 @@
     0%,100%{border-radius:46% 54% 58% 42%/48% 42% 58% 52%;}
     50%{border-radius:58% 42% 44% 56%/54% 58% 42% 46%;}
   }
-  .hero-emoji{position:relative;font-size:clamp(6rem,14vw,9rem);filter:drop-shadow(0 14px 24px rgba(31,41,51,.16));}
+  
+  /* Стили для фото вместо эмодзи */
+  .hero-img {
+    position: relative;
+    width: 85%; 
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%; 
+    border: 4px solid #fff;
+    box-shadow: 0 14px 24px rgba(31,41,51,.2);
+    z-index: 2;
+    animation: morph 12s ease-in-out infinite; 
+  }
+
   .float-card{
     position:absolute;background:var(--surface);border-radius:14px;
     padding:11px 16px;box-shadow:var(--shadow);
     font-size:.83rem;font-weight:700;display:flex;align-items:center;gap:8px;
     animation:float 4.5s ease-in-out infinite;
+    z-index: 3; 
   }
   .float-card.one{top:8%;left:-6%;}
   .float-card.two{bottom:12%;right:-8%;animation-delay:1.6s;}
@@ -383,7 +397,8 @@
 
     <div class="hero-art">
       <div class="blob"></div>
-      <div class="hero-emoji">🐕</div>
+      <!-- ВСТАВЛЕНО ФОТО ВМЕСТО ЭМОДЗИ -->
+      <img src="dog.jpg" alt="Собака породы бордер-колли" class="hero-img">
       <div class="float-card one">✅ «Сидеть» — освоено</div>
       <div class="float-card two">🦴 15 минут в день</div>
     </div>
@@ -541,7 +556,7 @@
   </div>
 </section>
 
-<!-- ============ Частые вопросы ============ -->
+<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap">
     <div class="section-head">
@@ -568,7 +583,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q">Что делать, если команда не получается? <span class="plus">+</span></button>
-        <div class="faq-a"><p>Напишите поддержке в чат — мы разберём конкретно вашу ситуацию. В большинстве случаев дело в темпе обучения или в слишком сильных раздражителях вокруг.</p></div>
+        <div class="faq-a"><p>Напишите куратору в чат — мы разберём конкретно вашу ситуацию. В большинстве случаев дело в темпе обучения или в слишком сильных раздражителях вокруг.</p></div>
       </div>
     </div>
   </div>
@@ -618,15 +633,15 @@
       <div>
         <h4>Связь</h4>
         <div class="foot-links">
-          <a href="mailto:hello@hvost-komanda.ru">DogStars_command@gmail.com</a>
-          <a href="tel:+70000000000">+7 (900) 000-00-00</a>
+          <a href="mailto:hello@dogstars.ru">hello@dogstars.ru</a>
+          <a href="tel:+70000000000">+7 (000) 000-00-00</a>
           <a href="#">Telegram</a>
           <a href="#">ВКонтакте</a>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 DogStars. Все права защищены.</span>
+      <span>© 2025 DogStars. Все права защищены.</span>
       <span>Политика конфиденциальности · Условия использования</span>
     </div>
   </div>
