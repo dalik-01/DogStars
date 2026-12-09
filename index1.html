@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DogStars — самостоятельная дрессировка собаки</title>
+<meta name="description" content="Научитесь дрессировать свою собаку самостоятельно: понятные видеоуроки, гуманные методики и программа под ваш уровень.">
+<style>
+  :root{
+    --bg:#FFFBF5;
+    --surface:#FFFFFF;
+    --ink:#1F2933;
+    --muted:#6B7A8F;
+    --brand:#FF7A45;
+    --brand-dark:#E85F2A;
+    --accent:#0E9594;
+    --accent-soft:#E3F4F3;
+    --line:#EDE3D9;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,41,51,.08);
+    --max:1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0 0 .5em;line-height:1.15;letter-spacing:-.02em;}
+  h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;}
+  h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:800;}
+  h3{font-size:1.2rem;font-weight:700;}
+  p{margin:0 0 1em;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px;}
+
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:999px;border:0;
+    font-size:1rem;font-weight:700;font-family:inherit;
+    cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.35);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,122,69,.42);}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Хедер ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,245,.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),#FFB347);
+    display:grid;place-items:center;font-size:1.15rem;
+    box-shadow:0 6px 14px rgba(255,122,69,.35);
+  }
+  .nav-links{display:flex;gap:28px;font-size:.95rem;font-weight:600;color:var(--muted);}
+  .nav-links a{transition:color .15s ease;position:relative;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;
+    background:var(--brand);transition:width .2s ease;border-radius:2px;
+  }
+  .nav-links a:hover::after{width:100%;}
+
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .nav-cta .btn{padding:11px 22px;font-size:.92rem;}
+
+  .burger{
+    display:none;background:none;border:0;cursor:pointer;padding:8px;
+    flex-direction:column;gap:5px;
+  }
+  .burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--ink);transition:.25s;}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;flex-direction:column;gap:4px;
+    padding:10px 22px 22px;border-bottom:1px solid var(--line);background:var(--bg);
+  }
+  .mobile-menu a{padding:12px 0;font-weight:600;border-bottom:1px solid var(--line);}
+  .mobile-menu .btn{margin-top:14px;justify-content:center;}
+  .mobile-menu.open{display:flex;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(48px,7vw,86px) 0 clamp(56px,7vw,90px);}
+  .hero::before{
+    content:"";position:absolute;top:-180px;right:-140px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(255,122,69,.16),transparent 68%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;bottom:-220px;left:-160px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(14,149,148,.13),transparent 68%);
+    border-radius:50%;pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-soft);color:#0A6B6A;
+    padding:8px 16px;border-radius:999px;
+    font-size:.83rem;font-weight:700;letter-spacing:.02em;margin-bottom:22px;
+  }
+  .hero p.lead{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--muted);max-width:530px;margin-bottom:30px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;}
+
+  .hero-stats{display:flex;flex-wrap:wrap;gap:34px;}
+  .stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+  .stat span{font-size:.85rem;color:var(--muted);font-weight:600;}
+
+  /* Иллюстрация-карточка */
+  .hero-art{
+    position:relative;display:grid;place-items:center;
+    aspect-ratio:1/1;max-width:420px;margin-left:auto;width:100%;
+  }
+  .hero-art .blob{
+    position:absolute;inset:0;border-radius:46% 54% 58% 42%/48% 42% 58% 52%;
+    background:linear-gradient(150deg,#FFE0CC,#FFD1B0 45%,#C9EDEB);
+    animation:morph 12s ease-in-out infinite;
+  }
+  @keyframes morph{
+    0%,100%{border-radius:46% 54% 58% 42%/48% 42% 58% 52%;}
+    50%{border-radius:58% 42% 44% 56%/54% 58% 42% 46%;}
+  }
+  .hero-emoji{position:relative;font-size:clamp(6rem,14vw,9rem);filter:drop-shadow(0 14px 24px rgba(31,41,51,.16));}
+  .float-card{
+    position:absolute;background:var(--surface);border-radius:14px;
+    padding:11px 16px;box-shadow:var(--shadow);
+    font-size:.83rem;font-weight:700;display:flex;align-items:center;gap:8px;
+    animation:float 4.5s ease-in-out infinite;
+  }
+  .float-card.one{top:8%;left:-6%;}
+  .float-card.two{bottom:12%;right:-8%;animation-delay:1.6s;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
+
+  /* ---------- Секции ---------- */
+  section{padding:clamp(56px,7vw,88px) 0;}
+  .section-head{max-width:660px;margin:0 auto clamp(34px,4vw,48px);text-align:center;}
+  .section-head p{color:var(--muted);font-size:1.05rem;margin:0;}
+  .eyebrow{
+    display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--brand);margin-bottom:12px;
+  }
+
+  /* ---------- Преимущества ---------- */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .feature{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#F6D9C6;}
+  .feature .ico{
+    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+    font-size:1.5rem;background:var(--accent-soft);margin-bottom:18px;
+  }
+  .feature:nth-child(2n) .ico{background:#FFF0E6;}
+  .feature p{color:var(--muted);font-size:.94rem;margin:0;}
+
+  /* ---------- Шаги ---------- */
+  .steps-band{background:linear-gradient(180deg,#FFFFFF,#FFF6EE);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;counter-reset:step;}
+  .step{position:relative;padding-top:8px;}
+  .step .num{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--ink);color:#fff;font-weight:800;
+    display:grid;place-items:center;margin-bottom:16px;font-size:1.05rem;
+  }
+  .step:nth-child(1) .num{background:var(--brand);}
+  .step:nth-child(2) .num{background:#F0A03C;}
+  .step:nth-child(3) .num{background:var(--accent);}
+  .step:nth-child(4) .num{background:#3C6E9F;}
+  .step p{color:var(--muted);font-size:.94rem;margin:0;}
+
+  /* ---------- Курсы ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .card-top{
+    padding:26px 26px 20px;
+    background:linear-gradient(135deg,#FFF3E9,#FFE8D6);
+    display:flex;align-items:center;gap:14px;
+  }
+  .card:nth-child(2) .card-top{background:linear-gradient(135deg,#E3F4F3,#D3EDEB);}
+  .card:nth-child(3) .card-top{background:linear-gradient(135deg,#EAF1F8,#DCE7F3);}
+  .card-top .ico{font-size:1.9rem;}
+  .card-body{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1;}
+  .card-body p{color:var(--muted);font-size:.93rem;flex:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
+  .tag{
+    font-size:.76rem;font-weight:700;color:#0A6B6A;background:var(--accent-soft);
+    padding:5px 11px;border-radius:999px;
+  }
+  .card-link{font-weight:800;color:var(--brand);font-size:.94rem;display:inline-flex;gap:7px;align-items:center;}
+  .card-link:hover{color:var(--brand-dark);}
+
+  /* ---------- Отзывы ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .quote{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;position:relative;
+  }
+  .quote::before{
+    content:"“";position:absolute;top:6px;right:22px;
+    font-size:4rem;line-height:1;color:#FFE0CC;font-family:Georgia,serif;
+  }
+  .quote p{font-size:.95rem;position:relative;z-index:1;margin-bottom:18px;}
+  .author{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#FFB347);color:#fff;font-weight:800;font-size:1rem;
+  }
+  .author b{display:block;font-size:.92rem;}
+  .author span{font-size:.82rem;color:var(--muted);}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:800px;margin:0 auto;}
+  .faq-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;font-family:inherit;
+    font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+    padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq-q .plus{
+    font-size:1.4rem;font-weight:400;color:var(--brand);flex-shrink:0;
+    transition:transform .25s ease;line-height:1;
+  }
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 22px 20px;color:var(--muted);font-size:.94rem;margin:0;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg,#1F2933,#2C3E4D);
+    border-radius:26px;padding:clamp(38px,6vw,62px);
+    text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;top:-120px;right:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,122,69,.35),transparent 70%);border-radius:50%;
+  }
+  .cta > *{position:relative;z-index:1;}
+  .cta h2{color:#fff;}
+  .cta p{color:#B9C4D0;max-width:520px;margin:0 auto 30px;}
+  .cta-form{
+    display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap;
+    justify-content:center;
+  }
+  .cta-form input{
+    flex:1 1 220px;min-width:0;padding:15px 20px;border-radius:999px;border:0;
+    font-family:inherit;font-size:.96rem;outline:none;background:#fff;color:var(--ink);
+  }
+  .cta-form input:focus{box-shadow:0 0 0 3px rgba(255,122,69,.5);}
+  .cta-note{font-size:.8rem;color:#8593A3;margin:16px 0 0;}
+
+  /* ---------- Футер ---------- */
+  footer{background:#171F27;color:#94A3B1;padding:56px 0 28px;margin-top:0;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;
+    padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:16px;}
+  footer .logo{color:#fff;margin-bottom:14px;}
+  footer p{font-size:.9rem;line-height:1.65;max-width:280px;}
+  .foot-links{display:flex;flex-direction:column;gap:10px;font-size:.9rem;}
+  .foot-links a:hover{color:#fff;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding-top:24px;font-size:.84rem;
+  }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;gap:44px;}
+    .hero-art{margin:0 auto;max-width:320px;order:-1;}
+    .hero p.lead{margin-left:auto;margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero .badge{display:block;margin-left:auto;margin-right:auto;width:fit-content;}
+    .hero h1, .hero p.lead{text-align:center;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .nav{height:64px;}
+    .hero-actions .btn{width:100%;justify-content:center;}
+    .hero-stats{gap:24px;}
+    .stat b{font-size:1.45rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .float-card{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ХЕДЕР ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <span class="logo-mark">🐾</span>
+      Хвост&nbsp;и&nbsp;Команда
+    </a>
+
+    <nav class="nav-links">
+      <a href="#features">Почему мы</a>
+      <a href="#how">Как это работает</a>
+      <a href="#courses">Программы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#courses" class="btn btn-ghost">Программы</a>
+      <a href="#start" class="btn btn-primary">Начать бесплатно</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#features">Почему мы</a>
+    <a href="#how">Как это работает</a>
+    <a href="#courses">Программы</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">Вопросы</a>
+    <a href="#start" class="btn btn-primary">Начать бесплатно</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">🎓 12 000+ владельцев уже занимаются</span>
+      <h1>Дрессируйте собаку сами — и получайте от этого удовольствие</h1>
+      <p class="lead">
+        Пошаговые видеоуроки, гуманные методики без криков и рывков поводка,
+        программа под уровень вашей собаки. Занимайтесь дома, во дворе или на прогулке
+        — в удобное время.
+      </p>
+      <div class="hero-actions">
+        <a href="#start" class="btn btn-primary">Попробовать бесплатно →</a>
+        <a href="#how" class="btn btn-ghost">Как это работает</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>12 000+</b><span>учеников</span></div>
+        <div class="stat"><b>140</b><span>видеоуроков</span></div>
+        <div class="stat"><b>4,9 ★</b><span>средняя оценка</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="blob"></div>
+      <div class="hero-emoji">🐕</div>
+      <div class="float-card one">✅ «Сидеть» — освоено</div>
+      <div class="float-card two">🦴 15 минут в день</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПРЕИМУЩЕСТВА ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Почему это работает</span>
+      <h2>Всё, что нужно для спокойной дрессировки</h2>
+      <p>Мы собрали методики профессиональных кинологов и перевели их на понятный язык — без сложных терминов и лишней теории.</p>
+    </div>
+
+    <div class="features">
+      <article class="feature">
+        <div class="ico">🎬</div>
+        <h3>Короткие видеоуроки</h3>
+        <p>Каждый урок — 5–10 минут. Смотрите, повторяйте с собакой и сразу видите результат.</p>
+      </article>
+      <article class="feature">
+        <div class="ico">🤝</div>
+        <h3>Только гуманные методы</h3>
+        <p>Никакого насилия: поощрение, игровой подход и понятная собаке система сигналов.</p>
+      </article>
+      <article class="feature">
+        <div class="ico">📈</div>
+        <h3>Программа под ваш уровень</h3>
+        <p>Щенок или взрослая собака, первый опыт или повторение — план подстраивается под вас.</p>
+      </article>
+      <article class="feature">
+        <div class="ico">💬</div>
+        <h3>Поддержка куратора</h3>
+        <p>Задавайте вопросы в чате: разберём сложные случаи и подскажем, что поправить.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАК ЭТО РАБОТАЕТ ============ -->
+<section id="how" class="steps-band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Как это работает</span>
+      <h2>Четыре шага до послушной собаки</h2>
+      <p>Никаких поездок в дрессировочные центры и жёсткого расписания.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Пройдите короткий тест</h3>
+        <p>Расскажите о породе, возрасте и привычках собаки — мы определим точку старта.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Получите план</h3>
+        <p>Персональная программа: какие команды учить сначала и сколько времени на это нужно.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Занимайтесь по видео</h3>
+        <p>15 минут в день в удобное время. Смотрите урок — сразу отрабатывайте с питомцем.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Закрепляйте результат</h3>
+        <p>Отмечайте прогресс, получайте подсказки и переходите к новым навыкам.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПРОГРАММЫ ============ -->
+<section id="courses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Программы обучения</span>
+      <h2>Выберите, с чего начать</h2>
+      <p>Все программы доступны навсегда — возвращайтесь к урокам в любой момент.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-top">
+          <span class="ico">🐶</span>
+          <div><h3 style="margin:0">Базовый курс</h3></div>
+        </div>
+        <div class="card-body">
+          <p>Фундамент послушания: контакт с хозяином, имя, «сидеть», «лежать», «ко мне», «рядом». Идеально для щенков и собак без подготовки.</p>
+          <div class="tags"><span class="tag">8 уроков</span><span class="tag">3 недели</span><span class="tag">с нуля</span></div>
+          <a href="#start" class="card-link">Начать курс →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="ico">🚶</span>
+          <div><h3 style="margin:0">Прогулка без проблем</h3></div>
+        </div>
+        <div class="card-body">
+          <p>Тянет поводок, лает на других собак, подбирает с земли? Разбираем типичные уличные проблемы и учимся гулять спокойно.</p>
+          <div class="tags"><span class="tag">10 уроков</span><span class="tag">4 недели</span><span class="tag">коррекция</span></div>
+          <a href="#start" class="card-link">Начать курс →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="ico">🎯</span>
+          <div><h3 style="margin:0">Трюки и игры</h3></div>
+        </div>
+        <div class="card-body">
+          <p>«Дай лапу», «ползи», «крутись», апорт и поиск предметов. Отличный способ укрепить контакт и занять собаку дома.</p>
+          <div class="tags"><span class="tag">12 уроков</span><span class="tag">для всех</span><span class="tag">весело</span></div>
+          <a href="#start" class="card-link">Начать курс →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section id="reviews" style="background:#FFF6EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Уже занимаются по нашей методике</h2>
+    </div>
+
+    <div class="quotes">
+      <article class="quote">
+        <p>Брали щенка корги — за месяц освоили базовые команды. Больше всего помогли короткие уроки: 10 минут утром, и всё по делу.</p>
+        <div class="author">
+          <div class="avatar">А</div>
+          <div><b>Анна и Бублик</b><span>корги, 5 месяцев</span></div>
+        </div>
+      </article>
+      <article class="quote">
+        <p>У нас взрослый пёс из приюта, тянул поводок так, что гулять было невозможно. Курс про прогулки реально изменил ситуацию.</p>
+        <div class="author">
+          <div class="avatar">М</div>
+          <div><b>Михаил и Рэй</b><span>метис, 4 года</span></div>
+        </div>
+      </article>
+      <article class="quote">
+        <p>Нравится, что нет криков и «дёргания». Собака сама включается в процесс, а я наконец понимаю, что и зачем делаю.</p>
+        <div class="author">
+          <div class="avatar">Е</div>
+          <div><b>Елена и Тоша</b><span>джек-рассел, 2 года</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Вопросы и ответы</span>
+      <h2>Частые вопросы</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Подойдёт ли это, если у меня нет опыта? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Да. Программа рассчитана на владельцев без опыта: каждый урок объясняет не только «что делать», но и «почему это работает». Вы всегда видите пример на видео.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Можно ли заниматься со взрослой собакой? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Конечно. Взрослые собаки обучаются даже быстрее, если мотивация подобрана правильно. В курсе есть отдельные рекомендации для собак старше года.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Сколько времени нужно в день? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Достаточно 10–15 минут занятий в день. Короткие регулярные тренировки эффективнее, чем одно длинное занятие раз в неделю.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Используете ли вы строгие ошейники или электрошок? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Нет. Мы работаем только на положительном подкреплении и понятной собаке системе сигналов. Это безопасно для психики питомца и эффективно.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Что делать, если команда не получается? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Напишите куратору в чат — мы разберём конкретно вашу ситуацию. В большинстве случаев дело в темпе обучения или в слишком сильных раздражителях вокруг.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="start" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Начните заниматься уже сегодня</h2>
+      <p>Первый блок уроков и тест-программа — бесплатно. Без карты и обязательств.</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); this.reset(); alert('Спасибо! Проверьте почту — мы отправили доступ к первым урокам.');">
+        <input type="email" placeholder="Ваш e-mail" required aria-label="Ваш e-mail">
+        <button type="submit" class="btn btn-primary">Получить доступ</button>
+      </form>
+      <p class="cta-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="logo-mark">🐾</span> Хвост и Команда</a>
+        <p>Помогаем владельцам собак выстраивать спокойные и доверительные отношения с питомцем — без насилия и стресса.</p>
+      </div>
+      <div>
+        <h4>Обучение</h4>
+        <div class="foot-links">
+          <a href="#courses">Базовый курс</a>
+          <a href="#courses">Прогулка без проблем</a>
+          <a href="#courses">Трюки и игры</a>
+          <a href="#how">Как это работает</a>
+        </div>
+      </div>
+      <div>
+        <h4>О проекте</h4>
+        <div class="foot-links">
+          <a href="#features">Почему мы</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#start">Контакты</a>
+        </div>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <div class="foot-links">
+          <a href="mailto:hello@hvost-komanda.ru">DogStars_command@gmail.com</a>
+          <a href="tel:+70000000000">+7 (900) 000-00-00</a>
+          <a href="#">Telegram</a>
+          <a href="#">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Хвост и Команда. Все права защищены.</span>
+      <span>Политика конфиденциальности · Условия использования</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Аккордеон FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
