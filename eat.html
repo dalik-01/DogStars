@@ -1,1 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Питание и психология собаки — DogStars</title>
+<meta name="description" content="Как питание влияет на поведение собаки и как понять её психологию. Рацион, режим кормления, сигналы тела и способы укрепить контакт с питомцем.">
+<style>
+  :root{
+    --bg:#FFFBF5;
+    --surface:#FFFFFF;
+    --ink:#1F2933;
+    --muted:#6B7A8F;
+    --brand:#FF7A45;
+    --brand-dark:#E85F2A;
+    --accent:#0E9594;
+    --accent-soft:#E3F4F3;
+    --line:#EDE3D9;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,41,51,.08);
+    --max:1140px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0 0 .5em;line-height:1.15;letter-spacing:-.02em;}
+  h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;}
+  h2{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;}
+  h3{font-size:1.15rem;font-weight:700;}
+  p{margin:0 0 1em;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px;}
 
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;border:0;
+    font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.35);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,122,69,.42);}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Хедер ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,251,245,.88);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#FFB347);
+    display:grid;place-items:center;font-size:1.15rem;box-shadow:0 6px 14px rgba(255,122,69,.35);
+  }
+  .nav-links{display:flex;gap:24px;font-size:.95rem;font-weight:600;color:var(--muted);}
+  .nav-links a{transition:color .15s ease;position:relative;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;
+    background:var(--brand);transition:width .2s ease;border-radius:2px;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .nav-cta .btn{padding:11px 22px;font-size:.92rem;}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px;}
+  .burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--ink);transition:.25s;}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:4px;padding:10px 22px 22px;
+    border-bottom:1px solid var(--line);background:var(--bg);
+  }
+  .mobile-menu a{padding:12px 0;font-weight:600;border-bottom:1px solid var(--line);}
+  .mobile-menu .btn{margin-top:14px;justify-content:center;}
+  .mobile-menu.open{display:flex;}
+
+  /* ---------- Верх страницы ---------- */
+  .page-hero{padding:clamp(36px,5vw,60px) 0 clamp(20px,3vw,30px);position:relative;overflow:hidden;}
+  .page-hero::before{
+    content:"";position:absolute;top:-200px;right:-160px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(14,149,148,.14),transparent 68%);border-radius:50%;pointer-events:none;
+  }
+  .page-hero::after{
+    content:"";position:absolute;bottom:-220px;left:-180px;width:460px;height:460px;
+    background:radial-gradient(circle,rgba(255,122,69,.12),transparent 68%);border-radius:50%;pointer-events:none;
+  }
+  .page-hero .wrap{position:relative;z-index:1;}
+  .crumbs{font-size:.86rem;color:var(--muted);margin-bottom:18px;font-weight:600;}
+  .crumbs a:hover{color:var(--brand);}
+  .crumbs span{color:var(--ink);}
+  .page-hero p.lead{color:var(--muted);font-size:1.06rem;max-width:660px;}
+  .eyebrow{
+    display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--brand);margin-bottom:12px;
+  }
+  .hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:.86rem;font-weight:700;color:var(--ink);
+    box-shadow:0 4px 12px rgba(31,41,51,.05);
+  }
+
+  /* ---------- Секции ---------- */
+  section{padding:clamp(48px,6vw,76px) 0;}
+  .section-head{max-width:660px;margin:0 auto clamp(30px,4vw,44px);text-align:center;}
+  .section-head p{color:var(--muted);font-size:1.04rem;margin:0;}
+
+  /* ---------- Блок «почему важно» ---------- */
+  .why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;}
+  .why-text p{color:var(--muted);}
+  .why-facts{display:grid;gap:14px;margin-top:24px;}
+  .fact{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  }
+  .fact .ico{
+    width:42px;height:42px;border-radius:12px;flex-shrink:0;
+    display:grid;place-items:center;font-size:1.25rem;background:var(--accent-soft);
+  }
+  .fact:nth-child(2n) .ico{background:#FFF0E6;}
+  .fact b{display:block;font-size:.95rem;}
+  .fact span{font-size:.86rem;color:var(--muted);}
+  .why-art{
+    position:relative;aspect-ratio:1/1;max-width:400px;margin-left:auto;width:100%;
+    display:grid;place-items:center;
+  }
+  .why-art .blob{
+    position:absolute;inset:0;border-radius:46% 54% 58% 42%/48% 42% 58% 52%;
+    background:linear-gradient(150deg,#C9EDEB,#FFE0CC 55%,#FFD1B0);
+    animation:morph 12s ease-in-out infinite;
+  }
+  @keyframes morph{
+    0%,100%{border-radius:46% 54% 58% 42%/48% 42% 58% 52%;}
+    50%{border-radius:58% 42% 44% 56%/54% 58% 42% 46%;}
+  }
+  .why-art .emoji{position:relative;z-index:2;font-size:8rem;}
+
+  /* ---------- Два направления ---------- */
+  .two-tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .track{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;position:relative;overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .track:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+  .track::before{
+    content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;
+    border-radius:50%;background:radial-gradient(circle,rgba(255,122,69,.14),transparent 70%);
+  }
+  .track.alt::before{background:radial-gradient(circle,rgba(14,149,148,.15),transparent 70%);}
+  .track .ico{font-size:2.2rem;margin-bottom:12px;display:block;}
+  .track h3{font-size:1.3rem;}
+  .track p{color:var(--muted);font-size:.95rem;}
+  .track ul{padding-left:20px;color:var(--muted);font-size:.92rem;margin:0 0 20px;}
+  .track li{margin-bottom:6px;}
+
+  /* ---------- Питание: базовый рацион ---------- */
+  .nutrition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+  .ncard{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .ncard:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .ncard .ico{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    font-size:1.4rem;background:var(--accent-soft);margin-bottom:14px;
+  }
+  .ncard:nth-child(2n) .ico{background:#FFF0E6;}
+  .ncard p{color:var(--muted);font-size:.92rem;margin:0;}
+
+  /* ---------- Таблица режима ---------- */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);}
+  table{width:100%;border-collapse:collapse;min-width:520px;}
+  th,td{padding:16px 20px;text-align:left;font-size:.93rem;border-bottom:1px solid var(--line);}
+  th{background:#FFF6EE;font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+  tr:last-child td{border-bottom:0;}
+  td b{font-weight:700;}
+
+  /* ---------- Психология: сигналы ---------- */
+  .signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+  .signal{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;border-left:4px solid var(--accent);
+  }
+  .signal.warn{border-left-color:var(--brand);}
+  .signal.neutral{border-left-color:#F0A03C;}
+  .signal h3{font-size:1.05rem;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+  .signal .tag{
+    font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:#0A6B6A;
+  }
+  .signal.warn .tag{background:#FFEDE3;color:#B4531F;}
+  .signal.neutral .tag{background:#FFF4DC;color:#9A6B12;}
+  .signal ul{margin:0;padding-left:20px;color:var(--muted);font-size:.9rem;}
+  .signal li{margin-bottom:6px;}
+
+  /* ---------- Что нельзя ---------- */
+  .avoid{
+    background:linear-gradient(135deg,#FFF3E9,#FFE8D6);
+    border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,4vw,40px);
+  }
+  .avoid h2{text-align:center;}
+  .avoid > p{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 30px;}
+  .avoid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+  .avoid-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:20px;display:flex;gap:14px;align-items:flex-start;
+  }
+  .avoid-item .ico{
+    width:40px;height:40px;border-radius:12px;flex-shrink:0;
+    display:grid;place-items:center;font-size:1.2rem;background:#FFEDE3;
+  }
+  .avoid-item b{display:block;font-size:.94rem;}
+  .avoid-item span{font-size:.86rem;color:var(--muted);}
+
+  /* ---------- Недельный план ---------- */
+  .plan{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .plan-day{
+    display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 24px;
+    border-bottom:1px solid var(--line);align-items:start;
+  }
+  .plan-day:last-child{border-bottom:0;}
+  .plan-day .d{
+    font-weight:800;font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);
+  }
+  .plan-day .t{font-size:.93rem;color:var(--ink);}
+  .plan-day .t b{display:block;margin-bottom:3px;}
+  .plan-day .t span{color:var(--muted);font-size:.88rem;}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:800px;margin:0 auto;}
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;font-family:inherit;
+    font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;
+    padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq-q .plus{font-size:1.4rem;font-weight:400;color:var(--brand);flex-shrink:0;transition:transform .25s ease;line-height:1;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .faq-a p{padding:0 22px 20px;color:var(--muted);font-size:.94rem;margin:0;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg,#1F2933,#2C3E4D);border-radius:26px;
+    padding:clamp(38px,6vw,58px);text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;top:-120px;right:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,122,69,.35),transparent 70%);border-radius:50%;
+  }
+  .cta > *{position:relative;z-index:1;}
+  .cta h2{color:#fff;}
+  .cta p{color:#B9C4D0;max-width:520px;margin:0 auto 28px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.28);}
+  .cta .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff;}
+
+  /* ---------- Футер ---------- */
+  footer{background:#171F27;color:#94A3B1;padding:56px 0 28px;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;
+    padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:16px;}
+  footer .logo{color:#fff;margin-bottom:14px;}
+  footer p{font-size:.9rem;line-height:1.65;max-width:280px;}
+  .foot-links{display:flex;flex-direction:column;gap:10px;font-size:.9rem;}
+  .foot-links a:hover{color:#fff;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding-top:24px;font-size:.84rem;
+  }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .why-grid{grid-template-columns:1fr;gap:36px;}
+    .why-art{margin:0 auto;max-width:300px;order:-1;}
+    .two-tracks{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .nav{height:64px;}
+    .plan-day{grid-template-columns:1fr;gap:8px;}
+    .track{padding:24px;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ХЕДЕР ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">🐾</span>
+      DogStars
+    </a>
+
+    <nav class="nav-links">
+      <a href="training.html">Уроки</a>
+      <a href="online-learning.html">Онлайн-обучение</a>
+      <a href="psychology.html">Питание и здоровье</a>
+      <a href="index.html#courses">Программы</a>
+      <a href="index.html#reviews">Отзывы</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Войти</a>
+      <a href="login.html" class="btn btn-primary">Начать бесплатно</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="training.html">Уроки</a>
+    <a href="online-learning.html">Онлайн-обучение</a>
+    <a href="psychology.html">Питание и психология</a>
+    <a href="index.html#courses">Программы</a>
+    <a href="index.html#reviews">Отзывы</a>
+    <a href="login.html" class="btn btn-primary">Войти / Регистрация</a>
+  </div>
+</header>
+
+<!-- ============ ВЕРХ СТРАНИЦЫ ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Главная</a> / <a href="online-learning.html">Обучение</a> / <span>Питание и психология</span></nav>
+    <span class="eyebrow">Здоровье и поведение</span>
+    <h1>Питание и психология собаки</h1>
+    <p class="lead">
+      Собака учится не только на площадке. То, что она ест, когда ест и как вы реагируете на её
+      сигналы, влияет на поведение каждый день. Разберём два направления, которые работают
+      сильнее любой команды: правильный рацион и понимание психологии питомца.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">🍖 Рацион по возрасту</span>
+      <span class="pill">🧠 Сигналы тела</span>
+      <span class="pill">🕒 Режим кормления</span>
+      <span class="pill">💛 Доверие и контакт</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОЧЕМУ ЭТО ВАЖНО ============ -->
+<section style="padding-top:0;">
+  <div class="wrap why-grid">
+    <div class="why-text">
+      <span class="eyebrow">Почему это работает</span>
+      <h2>Поведение начинается с тарелки и с доверия</h2>
+      <p>
+        Голодная собака хуже концентрируется, а перекормленная — быстрее устаёт и хуже
+        переваривает. Резкие перемены в рационе дают тревожность, а отсутствие режима — импульсивность.
+        В то же время собака, которую понимают, быстрее учится: она доверяет, а не боится.
+      </p>
+      <p>
+        Поэтому мы рассматриваем обучение как систему: <b>питание</b> даёт энергию и стабильность,
+        <b>психология</b> — понимание, что именно хочет сказать питомец.
+      </p>
+
+      <div class="why-facts">
+        <div class="fact">
+          <div class="ico">🍽</div>
+          <div><b>Стабильный режим = стабильное поведение</b><span>Кормление в одно и то же время снижает тревожность и «попрошайничество».</span></div>
+        </div>
+        <div class="fact">
+          <div class="ico">🧠</div>
+          <div><b>Психология объясняет поведение</b><span>Собака не «вредничает» — она сообщает о потребности или стрессе.</span></div>
+        </div>
+        <div class="fact">
+          <div class="ico">🔗</div>
+          <div><b>Контакт ускоряет обучение</b><span>Доверие к хозяину — база для любой команды, включая «рядом» и «ко мне».</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-art">
+      <div class="blob"></div>
+      <div class="emoji">🐕‍🦺</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ДВА НАПРАВЛЕНИЯ ============ -->
+<section id="tracks" style="background:#FFF6EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Два направления</span>
+      <h2>С чего начать</h2>
+      <p>Оба блока работают вместе. Начните с питания — это фундамент. Затем переходите к психологии.</p>
+    </div>
+
+    <div class="two-tracks">
+      <article class="track">
+        <span class="ico">🍖</span>
+        <h3>Питание</h3>
+        <p>Рацион, режим и качество корма напрямую влияют на энергию, вес и поведение собаки.</p>
+        <ul>
+          <li>Белок — строительный материал мышц</li>
+          <li>Жиры — энергия и здоровая кожа</li>
+          <li>Клетчатка — пищеварение и сытость</li>
+          <li>Вода — основа обмена веществ</li>
+        </ul>
+        <a href="#nutrition" class="btn btn-primary">Изучить питание →</a>
+      </article>
+
+      <article class="track alt">
+        <span class="ico">🧠</span>
+        <h3>Психология</h3>
+        <p>Понимание сигналов тела и потребностей собаки помогает избегать конфликтов и стресса.</p>
+        <ul>
+          <li>Язык тела: хвост, уши, поза</li>
+          <li>Стресс и его признаки</li>
+          <li>Потребности: движение, сон, игра</li>
+          <li>Доверие и предсказуемость</li>
+        </ul>
+        <a href="#psychology" class="btn btn-primary">Изучить психологию →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПИТАНИЕ ============ -->
+<section id="nutrition">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Питание</span>
+      <h2>Что должно быть в рационе</h2>
+      <p>Не бывает одной «идеальной» формулы для всех. Но есть базовые элементы, которые нужны каждой собаке.</p>
+    </div>
+
+    <div class="nutrition-grid">
+      <article class="ncard">
+        <div class="ico">🥩</div>
+        <h3>Белок</h3>
+        <p>Основа рациона. Мясо, рыба, яйца. Для активных собак и щенков — повышенная норма. Следите за качеством: «мясо» должно быть первым ингредиентом.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🐟</div>
+        <h3>Жиры</h3>
+        <p>Энергия и здоровье кожи. Омега-3 и омега-6 поддерживают шерсть и мозг. Недостаток — сухая кожа, тусклая шерсть. Избыток — лишний вес.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🌾</div>
+        <h3>Клетчатка</h3>
+        <p>Овощи и злаки помогают пищеварению и дают чувство сытости. Тыква, морковь, кабачок — безопасные добавки к рациону.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">💧</div>
+        <h3>Вода</h3>
+        <p>Свежая вода всегда в доступе. На 1 кг веса — около 50–60 мл в сутки. При активности, жаре или сухом корме — больше.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🦴</div>
+        <h3>Минералы</h3>
+        <p>Кальций, фосфор, магний. Готовые корма сбалансированы, а при натуральном питании нужны добавки. Не назначайте самостоятельно — только с ветврачом.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">⚖️</div>
+        <h3>Порция</h3>
+        <p>Размер порции зависит от веса, возраста и активности. Ориентир — прощупываемые рёбра и живот без провисания. Кормите по норме, а не «на глаз».</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РЕЖИМ КОРМЛЕНИЯ ============ -->
+<section id="schedule" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Режим</span>
+      <h2>Сколько раз кормить</h2>
+      <p>Режим кормления влияет на пищеварение и поведение. Вот базовая схема, от которой можно отталкиваться.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Возраст</th>
+            <th>Кормлений в день</th>
+            <th>Особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Щенки до 2 мес</b></td>
+            <td>4–5 раз</td>
+            <td>Небольшие порции, мягкая пища, следить за реакцией</td>
+          </tr>
+          <tr>
+            <td><b>2–6 месяцев</b></td>
+            <td>3–4 раза</td>
+            <td>Активный рост, важен белок и кальций</td>
+          </tr>
+          <tr>
+            <td><b>6–12 месяцев</b></td>
+            <td>2–3 раза</td>
+            <td>Переход на «взрослый» рацион, контроль веса</td>
+          </tr>
+          <tr>
+            <td><b>Взрослые собаки</b></td>
+            <td>2 раза</td>
+            <td>Стабильный режим, одинаковые порции</td>
+          </tr>
+          <tr>
+            <td><b>Пожилые собаки</b></td>
+            <td>2 раза</td>
+            <td>Легче усваивается, меньше калорий, поддержка суставов</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ЧТО ИЗБЕГАТЬ ============ -->
+<section id="avoid" style="padding-top:0;">
+  <div class="wrap">
+    <div class="avoid">
+      <h2>Чего избегать в питании</h2>
+      <p>Эти продукты и привычки опасны для здоровья и поведения собаки.</p>
+
+      <div class="avoid-grid">
+        <div class="avoid-item">
+          <div class="ico">🍫</div>
+          <div><b>Шоколад и кофеин</b><span>Токсичны для собак: аритмия, судороги, угроза жизни</span></div>
+        </div>
+        <div class="avoid-item">
+          <div class="ico">🧅</div>
+          <div><b>Лук и чеснок</b><span>Разрушают красные кровяные клетки, вызывают анемию</span></div>
+        </div>
+        <div class="avoid-item">
+          <div class="ico">🍇</div>
+          <div><b>Виноград и изюм</b><span>Опасны для почек, даже в небольшом количестве</span></div>
+        </div>
+        <div class="avoid-item">
+          <div class="ico">🥑</div>
+          <div><b>Авокадо</b><span>Содержит вещество, опасное для сердца и дыхания</span></div>
+        </div>
+        <div class="avoid-item">
+          <div class="ico">🍽</div>
+          <div><b>Кормление со стола</b><span>Сбивает режим, учит попрошайничать, вызывает ожирение</span></div>
+        </div>
+        <div class="avoid-item">
+          <div class="ico">⚡</div>
+          <div><b>Резкая смена корма</b><span>Переводите постепенно, за 7–10 дней, чтобы не было расстройства</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПСИХОЛОГИЯ ============ -->
+<section id="psychology" style="background:#FFF6EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Психология</span>
+      <h2>Как читать сигналы собаки</h2>
+      <p>Собака говорит телом, а не словами. Если научиться видеть эти сигналы, конфликтов станет меньше, а обучение — быстрее.</p>
+    </div>
+
+    <div class="signals">
+      <article class="signal">
+        <h3>Спокойствие <span class="tag">норма</span></h3>
+        <ul>
+          <li>Хвост расслаблен, в нейтральном положении</li>
+          <li>Уши стоят естественно</li>
+          <li>Дыхание ровное, поза мягкая</li>
+          <li>Собака сама подходит, играет, ест</li>
+        </ul>
+      </article>
+
+      <article class="signal neutral">
+        <h3>Интерес и внимание <span class="tag">готовность</span></h3>
+        <ul>
+          <li>Уши приподняты, голова наклонена</li>
+          <li>Взгляд направлен на вас или на объект</li>
+          <li>Хвост в движении, но не зажат</li>
+          <li>Хороший момент для команды или игры</li>
+        </ul>
+      </article>
+
+      <article class="signal warn">
+        <h3>Стресс и тревога <span class="tag">внимание</span></h3>
+        <ul>
+          <li>Частое облизывание носа, зевота</li>
+          <li>Поджатый хвост, прижатые уши</li>
+          <li>Дрожь, слюнотечение, отказ от еды</li>
+          <li>Собака пятится, прячется, скулит</li>
+        </ul>
+      </article>
+
+      <article class="signal warn">
+        <h3>Агрессия и защита <span class="tag">стоп</span></h3>
+        <ul>
+          <li>Рычание, оскал, шерсть дыбом</li>
+          <li>Напряжённая поза, пристальный взгляд</li>
+          <li>Резкие движения, попытка уйти или напасть</li>
+          <li>Не наказывайте — уберите раздражитель и дайте собаке пространство</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ПОТРЕБНОСТИ ============ -->
+<section id="needs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Потребности</span>
+      <h2>Что нужно собаке каждый день</h2>
+      <p>Поведение — это почти всегда отражение того, что собака недополучает. Проверьте себя по этим пунктам.</p>
+    </div>
+
+    <div class="nutrition-grid">
+      <article class="ncard">
+        <div class="ico">🏃</div>
+        <h3>Движение</h3>
+        <p>Активные прогулки 1–2 раза в день. Собака должна уставать — иначе энергия выходит в «плохое» поведение.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">😴</div>
+        <h3>Сон</h3>
+        <p>12–14 часов в сутки для взрослой собаки. Место, где её не трогают, — обязательное условие.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🧩</div>
+        <h3>Умственная нагрузка</h3>
+        <p>Новые команды, поиск лакомства, игрушки-головоломки. Уставшая голова — спокойная собака.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🤝</div>
+        <h3>Контакт и ласка</h3>
+        <p>Собака — социальное животное. Ей важно быть рядом с вами и получать внимание.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🎮</div>
+        <h3>Игра</h3>
+        <p>Игры с хозяином и с другими собаками. Игра снимает стресс и укрепляет доверие.</p>
+      </article>
+      <article class="ncard">
+        <div class="ico">🕒</div>
+        <h3>Предсказуемость</h3>
+        <p>Одно и то же время прогулок и кормления. Режим снижает тревожность и делает собаку спокойнее.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ НЕДЕЛЬНЫЙ ПЛАН ============ -->
+<section id="week" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Практика</span>
+      <h2>Неделя наблюдения</h2>
+      <p>Попробуйте 7 дней записывать, что делает собака и что ест. Это поможет понять связь между питанием и поведением.</p>
+    </div>
+
+    <div class="plan">
+      <div class="plan-day">
+        <div class="d">День 1</div>
+        <div class="t"><b>Замер исходных данных</b><span>Запишите вес, порцию, время кормления и что собака делает в течение дня.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 2</div>
+        <div class="t"><b>Режим кормления</b><span>Кормите в строго одно время. Отметьте, стала ли собака спокойнее между кормлениями.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 3</div>
+        <div class="t"><b>Наблюдение за стулом</b><span>Качество стула — индикатор усвоения рациона. Запишите изменения.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 4</div>
+        <div class="t"><b>Сигналы тела</b><span>В течение дня замечайте, что собака делает, когда ей тревожно, а когда спокойно.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 5</div>
+        <div class="t"><b>Умственная нагрузка</b><span>Дайте собаке задачу: поиск лакомства или новая команда. Отметьте реакцию.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 6</div>
+        <div class="t"><b>Игра и контакт</b><span>Выделите 15 минут на активную игру и ласку. Сравните настроение собаки.</span></div>
+      </div>
+      <div class="plan-day">
+        <div class="d">День 7</div>
+        <div class="t"><b>Итоги недели</b><span>Просмотрите записи и отметьте: что изменилось, когда собака была спокойнее и что на это повлияло.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Вопросы и ответы</span>
+      <h2>Частые вопросы</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Сухой корм или натуральное питание? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Оба варианта имеют право на жизнь. Главное — сбалансированность. Готовый корм удобен и уже сбалансирован. Натуральное питание требует расчёта и добавок. Выбор зависит от вашего времени, бюджета и рекомендаций ветврача.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Как понять, что собаке не хватает еды? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Прощупайте рёбра: они должны легко находиться, но не торчать. Посмотрите на живот — он не должен провисать. Если собака постоянно голодна, худеет или, наоборот, набирает вес — пересмотрите порцию.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Можно ли давать лакомства во время тренировок? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Да, но учитывайте их в общей калорийности. Лакомства должны быть маленькими, чтобы не перебивать аппетит и не набирать вес. Используйте их как награду, а не как замену кормлению.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Почему собака плохо ест? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Причин может быть много: стресс, смена корма, болезнь, перекорм, слишком большие порции. Если отказ от еды длится больше суток или сопровождается вялостью — обратитесь к ветврачу.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Как понять, что собака в стрессе? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Признаки: частое облизывание носа, зевота, дрожь, поджатый хвост, прижатые уши, отказ от еды, скулёж, попытки спрятаться. Если видите несколько из них — уберите раздражитель и дайте собаке успокоиться.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="start" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Узнайте свою собаку глубже</h2>
+      <p>Пройдите короткий тест о поведении и питании — мы составим персональные рекомендации под вашего питомца.</p>
+      <div class="cta-actions">
+        <a href="login.html" class="btn btn-primary">Начать бесплатно →</a>
+        <a href="training.html" class="btn btn-ghost">Перейти к урокам</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark">🐾</span> DogStars</a>
+        <p>Помогаем владельцам собак выстраивать спокойные и доверительные отношения с питомцем — без насилия и стресса.</p>
+      </div>
+      <div>
+        <h4>Обучение</h4>
+        <div class="foot-links">
+          <a href="training.html">Первые команды</a>
+          <a href="online-learning.html">Онлайн-обучение</a>
+          <a href="psychology.html">Питание и психология</a>
+          <a href="index.html#courses">Программы</a>
+        </div>
+      </div>
+      <div>
+        <h4>О проекте</h4>
+        <div class="foot-links">
+          <a href="index.html#features">Почему мы</a>
+          <a href="index.html#reviews">Отзывы</a>
+          <a href="index.html#faq">Вопросы</a>
+          <a href="login.html">Войти в кабинет</a>
+        </div>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <div class="foot-links">
+          <a href="mailto:hello@dogstars.ru">hello@dogstars.ru</a>
+          <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+          <a href="#">Telegram</a>
+          <a href="#">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DogStars. Все права защищены.</span>
+      <span>Политика конфиденциальности · Условия использования</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Мобильное меню ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Аккордеон FAQ ---------- */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>
