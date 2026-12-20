@@ -1,1 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Первые команды: сидеть, лапа, рядом — DogStars</title>
+<meta name="description" content="Пошаговые видеоуроки и письменные инструкции: как научить собаку сидеть, давать лапу и идти рядом. Гуманные методики, 15 минут в день.">
+<style>
+  :root{
+    --bg:#FFFBF5;
+    --surface:#FFFFFF;
+    --ink:#1F2933;
+    --muted:#6B7A8F;
+    --brand:#FF7A45;
+    --brand-dark:#E85F2A;
+    --accent:#0E9594;
+    --accent-soft:#E3F4F3;
+    --line:#EDE3D9;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(31,41,51,.08);
+    --max:1140px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0 0 .5em;line-height:1.15;letter-spacing:-.02em;}
+  h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;}
+  h2{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;}
+  h3{font-size:1.15rem;font-weight:700;}
+  p{margin:0 0 1em;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px;}
 
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;border:0;
+    font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;white-space:nowrap;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(255,122,69,.35);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,122,69,.42);}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  /* ---------- Хедер ---------- */
+  header{
+    position:sticky;top:0;z-index:50;background:rgba(255,251,245,.88);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#FFB347);
+    display:grid;place-items:center;font-size:1.15rem;box-shadow:0 6px 14px rgba(255,122,69,.35);
+  }
+  .nav-links{display:flex;gap:24px;font-size:.95rem;font-weight:600;color:var(--muted);}
+  .nav-links a{transition:color .15s ease;position:relative;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;
+    background:var(--brand);transition:width .2s ease;border-radius:2px;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:12px;}
+  .nav-cta .btn{padding:11px 22px;font-size:.92rem;}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px;}
+  .burger span{display:block;width:24px;height:2.5px;border-radius:2px;background:var(--ink);transition:.25s;}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:4px;padding:10px 22px 22px;
+    border-bottom:1px solid var(--line);background:var(--bg);
+  }
+  .mobile-menu a{padding:12px 0;font-weight:600;border-bottom:1px solid var(--line);}
+  .mobile-menu .btn{margin-top:14px;justify-content:center;}
+  .mobile-menu.open{display:flex;}
+
+  /* ---------- Верх страницы ---------- */
+  .page-hero{padding:clamp(36px,5vw,60px) 0 clamp(20px,3vw,30px);position:relative;overflow:hidden;}
+  .page-hero::before{
+    content:"";position:absolute;top:-200px;right:-160px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(255,122,69,.14),transparent 68%);border-radius:50%;pointer-events:none;
+  }
+  .page-hero .wrap{position:relative;z-index:1;}
+  .crumbs{font-size:.86rem;color:var(--muted);margin-bottom:18px;font-weight:600;}
+  .crumbs a:hover{color:var(--brand);}
+  .crumbs span{color:var(--ink);}
+  .page-hero p.lead{color:var(--muted);font-size:1.06rem;max-width:640px;}
+  .eyebrow{
+    display:block;font-size:.8rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--brand);margin-bottom:12px;
+  }
+
+  /* ---------- Прогресс ---------- */
+  .progress-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    box-shadow:var(--shadow);margin-bottom:34px;
+  }
+  .progress-card b{font-size:.95rem;}
+  .progress-track{
+    flex:1 1 220px;height:10px;border-radius:999px;background:#F4EDE5;overflow:hidden;min-width:160px;
+  }
+  .progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand),#FFB347);transition:width .35s ease;}
+  .progress-label{font-size:.86rem;color:var(--muted);font-weight:700;white-space:nowrap;}
+
+  /* ---------- Табы уроков ---------- */
+  .lesson-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;}
+  .lesson-tab{
+    border:2px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:11px 20px;font-family:inherit;font-size:.94rem;font-weight:700;color:var(--muted);
+    cursor:pointer;transition:.2s ease;display:inline-flex;align-items:center;gap:8px;
+  }
+  .lesson-tab:hover{border-color:#F6D9C6;color:var(--ink);}
+  .lesson-tab.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .lesson-tab .n{
+    width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-size:.76rem;
+  }
+  .lesson-tab:not(.active) .n{background:var(--accent-soft);color:#0A6B6A;}
+
+  /* ---------- Урок ---------- */
+  .lesson{display:none;animation:fade .3s ease;}
+  .lesson.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .lesson-head{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#FFF3E9,#FFE8D6);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 26px;margin-bottom:24px;
+  }
+  .lesson-head .ico{font-size:2rem;}
+  .lesson-head h2{margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem);}
+  .lesson-head .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .chip{
+    font-size:.76rem;font-weight:700;color:#0A6B6A;background:var(--accent-soft);
+    padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .chip.warm{background:#FFF0E6;color:#B4531F;}
+
+  .lesson-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;}
+
+  /* Видео */
+  .video-player{
+    position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(135deg,#FFE0CC,#FFD1B0 48%,#C9EDEB);
+    border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;
+    box-shadow:var(--shadow);
+  }
+  .video-player.playing{cursor:default;background:#000;}
+  .video-player video{width:100%;height:100%;object-fit:cover;display:block;}
+  .video-player .play{
+    width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;
+    box-shadow:0 12px 30px rgba(31,41,51,.25);transition:transform .2s ease;position:relative;z-index:2;
+  }
+  .video-player:hover .play{transform:scale(1.08);}
+  .video-player .play::after{
+    content:"";border-left:22px solid var(--brand);border-top:13px solid transparent;
+    border-bottom:13px solid transparent;margin-left:7px;
+  }
+  .video-emoji{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:7rem;opacity:.22;pointer-events:none;}
+  .video-badge{
+    position:absolute;top:14px;left:14px;background:rgba(31,41,51,.75);color:#fff;
+    font-size:.76rem;font-weight:700;padding:6px 12px;border-radius:999px;z-index:2;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .video-hint{
+    position:absolute;bottom:14px;left:14px;right:14px;background:rgba(255,255,255,.9);
+    color:var(--ink);font-size:.82rem;font-weight:700;padding:9px 14px;border-radius:12px;z-index:2;
+  }
+  .video-fallback{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:26px;text-align:center;color:var(--ink);
+  }
+  .video-fallback span{font-size:2rem;}
+  .video-fallback p{margin:0;font-size:.9rem;color:var(--muted);max-width:320px;}
+
+  /* Письменные шаги */
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .panel h3{margin-bottom:16px;}
+  .steps-list{counter-reset:ls;list-style:none;padding:0;margin:0;}
+  .steps-list li{
+    counter-increment:ls;position:relative;padding-left:44px;margin-bottom:16px;
+    font-size:.95rem;color:var(--ink);
+  }
+  .steps-list li:last-child{margin-bottom:0;}
+  .steps-list li::before{
+    content:counter(ls);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;
+    background:var(--accent-soft);color:#0A6B6A;font-weight:800;font-size:.88rem;
+    display:grid;place-items:center;
+  }
+  .steps-list li b{font-weight:700;}
+
+  .mistakes{
+    background:#FFF6EE;border:1px solid #F6D9C6;border-radius:14px;padding:18px 20px;margin-top:22px;
+  }
+  .mistakes h4{margin:0 0 10px;font-size:.95rem;display:flex;align-items:center;gap:8px;}
+  .mistakes ul{margin:0;padding-left:20px;color:var(--muted);font-size:.9rem;}
+  .mistakes li{margin-bottom:6px;}
+  .mistakes li:last-child{margin-bottom:0;}
+
+  /* Чек-лист */
+  .checklist{margin-top:22px;}
+  .checklist h4{margin:0 0 10px;font-size:.95rem;}
+  .checklist label{
+    display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;
+    font-size:.93rem;color:var(--ink);border-bottom:1px dashed var(--line);
+  }
+  .checklist label:last-child{border-bottom:0;}
+  .checklist input{accent-color:var(--brand);width:18px;height:18px;margin-top:3px;flex-shrink:0;}
+  .checklist input:checked + span{color:var(--muted);text-decoration:line-through;}
+
+  /* ---------- Общие правила ---------- */
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .rule{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .rule:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .rule .ico{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    font-size:1.4rem;background:var(--accent-soft);margin-bottom:14px;
+  }
+  .rule:nth-child(2n) .ico{background:#FFF0E6;}
+  .rule p{color:var(--muted);font-size:.92rem;margin:0;}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg,#1F2933,#2C3E4D);border-radius:26px;
+    padding:clamp(38px,6vw,58px);text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;top:-120px;right:-80px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,122,69,.35),transparent 70%);border-radius:50%;
+  }
+  .cta > *{position:relative;z-index:1;}
+  .cta h2{color:#fff;}
+  .cta p{color:#B9C4D0;max-width:520px;margin:0 auto 28px;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta .btn-ghost{color:#fff;border-color:rgba(255,255,255,.28);}
+  .cta .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff;}
+
+  /* ---------- Футер ---------- */
+  footer{background:#171F27;color:#94A3B1;padding:56px 0 28px;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;
+    padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  footer h4{color:#fff;font-size:.95rem;margin-bottom:16px;}
+  footer .logo{color:#fff;margin-bottom:14px;}
+  footer p{font-size:.9rem;line-height:1.65;max-width:280px;}
+  .foot-links{display:flex;flex-direction:column;gap:10px;font-size:.9rem;}
+  .foot-links a:hover{color:#fff;}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding-top:24px;font-size:.84rem;
+  }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:920px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .lesson-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:560px){
+    .nav{height:64px;}
+    .lesson-head{padding:18px 20px;}
+    .panel{padding:20px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .lesson-tab{flex:1 1 100%;justify-content:center;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ХЕДЕР ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">🐾</span>
+      DogStars
+    </a>
+
+    <nav class="nav-links">
+      <a href="training.html">Уроки</a>
+      <a href="online-learning.html">Онлайн-обучение</a>
+      <a href="psychology.html">Питание и здоровье</a>
+      <a href="index.html#courses">Программы</a>
+      <a href="index.html#reviews">Отзывы</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="login.html" class="btn btn-ghost">Войти</a>
+      <a href="login.html" class="btn btn-primary">Начать бесплатно</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="training.html">Уроки</a>
+    <a href="online-learning.html">Онлайн-обучение</a>
+    <a href="psychology.html">Питание и психология</a>
+    <a href="index.html#courses">Программы</a>
+    <a href="index.html#reviews">Отзывы</a>
+    <a href="login.html" class="btn btn-primary">Войти / Регистрация</a>
+  </div>
+</header>
+
+<!-- ============ ВЕРХ СТРАНИЦЫ ============ -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="index.html">Главная</a> / <a href="online-learning.html">Обучение</a> / <span>Первые команды</span></nav>
+    <span class="eyebrow">Пошаговая программа</span>
+    <h1>Первые команды: сидеть, лапа, рядом</h1>
+    <p class="lead">
+      Три базовых навыка, с которых начинается послушание. В каждом уроке — короткое видео
+      и письменная инструкция по шагам. Занимайтесь 10–15 минут в день и отмечайте прогресс.
+    </p>
+  </div>
+</section>
+
+<!-- ============ УРОКИ ============ -->
+<section id="lessons" style="padding-top:0;">
+  <div class="wrap">
+
+    <!-- Прогресс -->
+    <div class="progress-card">
+      <b>Ваш прогресс</b>
+      <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+      <span class="progress-label" id="progressLabel">0 из 12 шагов пройдено</span>
+    </div>
+
+    <!-- Табы -->
+    <div class="lesson-tabs" role="tablist">
+      <button class="lesson-tab active" data-lesson="sit" role="tab">
+        <span class="n">1</span> Сидеть
+      </button>
+      <button class="lesson-tab" data-lesson="paw" role="tab">
+        <span class="n">2</span> Дай лапу
+      </button>
+      <button class="lesson-tab" data-lesson="heal" role="tab">
+        <span class="n">3</span> Идти рядом
+      </button>
+    </div>
+
+    <!-- ========== УРОК 1: СИДЕТЬ ========== -->
+    <article class="lesson active" id="sit">
+      <div class="lesson-head">
+        <span class="ico">🐶</span>
+        <div>
+          <h2>Команда «Сидеть»</h2>
+          <div class="meta">
+            <span class="chip">⏱ 4:20 видео</span>
+            <span class="chip">🎯 3–5 минут за подход</span>
+            <span class="chip warm">Уровень: с нуля</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-grid">
+        <!-- Видео -->
+        <div class="video-player" data-src="videos/sit.mp4">
+          <span class="video-emoji">🐕</span>
+          <span class="video-badge">▶ Видеоурок · 4:20</span>
+          <span class="play"></span>
+          <span class="video-hint">Нажмите, чтобы посмотреть, как собака садится по жесту</span>
+        </div>
+
+        <!-- Письменная инструкция -->
+        <div class="panel">
+          <h3>Как научить по шагам</h3>
+          <ol class="steps-list">
+            <li><b>Подготовьтесь.</b> Возьмите 5–6 маленьких кусочков лакомства и встаньте перед собакой. Она должна быть спокойна и не слишком голодна.</li>
+            <li><b>Зажмите лакомство в кулак.</b> Поднесите кулак к носу собаки — она заинтересуется и потянется за запахом.</li>
+            <li><b>Ведите руку вверх и немного назад.</b> Медленно поднимайте кулак над головой собаки. Чтобы не потерять лакомство из виду, она запрокинет голову и сядет.</li>
+            <li><b>Отметьте момент.</b> Как только собака села — сразу короткое «Да!» и отдайте лакомство. Награждать нужно в ту же секунду, пока она ещё сидит.</li>
+            <li><b>Добавьте слово.</b> Повторите 3–5 раз, затем перед движением руки чётко скажите «Сидеть» — так слово свяжется с действием.</li>
+            <li><b>Уберите лакомство из руки.</b> Когда команда получается 5 раз подряд, показывайте пустую руку, а лакомство давайте из кармана после выполнения.</li>
+            <li><b>Закрепите в разных местах.</b> Дома, во дворе, на прогулке. Начинайте с тихого места и постепенно добавляйте отвлечения.</li>
+          </ol>
+
+          <div class="mistakes">
+            <h4>⚠️ Частые ошибки</h4>
+            <ul>
+              <li>Давить на круп или тянуть за ошейник — собака садится от боли, а не по команде.</li>
+              <li>Повторять «сидеть-сидеть-сидеть» — команда должна звучать один раз.</li>
+              <li>Давать лакомство, когда собака уже встала.</li>
+              <li>Заниматься слишком долго: 3–5 минут за подход, потом перерыв.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <div class="checklist">
+          <h4>✅ Чек-лист: команда освоена, если…</h4>
+          <label><input type="checkbox"><span>Собака садится, когда рука с лакомством идёт вверх</span></label>
+          <label><input type="checkbox"><span>Команда звучит один раз — и собака садится</span></label>
+          <label><input type="checkbox"><span>Собака остаётся сидеть 3–5 секунд</span></label>
+          <label><input type="checkbox"><span>Команда работает минимум в 3 разных местах</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== УРОК 2: ДАЙ ЛАПУ ========== -->
+    <article class="lesson" id="paw">
+      <div class="lesson-head">
+        <span class="ico">🐾</span>
+        <div>
+          <h2>Команда «Дай лапу»</h2>
+          <div class="meta">
+            <span class="chip">⏱ 3:40 видео</span>
+            <span class="chip">🎯 3–4 минуты за подход</span>
+            <span class="chip warm">Нужно умение «сидеть»</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-grid">
+        <div class="video-player" data-src="videos/paw.mp4">
+          <span class="video-emoji">🐾</span>
+          <span class="video-badge">▶ Видеоурок · 3:40</span>
+          <span class="play"></span>
+          <span class="video-hint">Нажмите, чтобы увидеть, как собака сама поднимает лапу</span>
+        </div>
+
+        <div class="panel">
+          <h3>Как научить по шагам</h3>
+          <ol class="steps-list">
+            <li><b>Исходная позиция.</b> Собака сидит. Это база: сначала она должна уверенно выполнять «сидеть».</li>
+            <li><b>Кулак с лакомством.</b> Зажмите лакомство в кулак и поднесите к носу собаки, чтобы она заинтересовалась.</li>
+            <li><b>Отведите руку чуть в сторону и вниз.</b> Собака потянется за лакомством и поднимет лапу, чтобы дотянуться.</li>
+            <li><b>Наградите за касание.</b> Как только лапа коснулась вашей руки — «Да!» и лакомство. Не ждите идеального положения, важно первое движение.</li>
+            <li><b>Введите жест.</b> Открытая ладонь перед собакой, ладонью вверх, на уровне её груди. Повторяйте, пока она не начнёт класть лапу на ладонь.</li>
+            <li><b>Добавьте слово.</b> Скажите «Лапа» перед жестом. Через 5–7 повторов собака начнёт реагировать на слово без жеста.</li>
+            <li><b>Учите вторую лапу.</b> Для другой лапы используйте другую руку и другую команду — например, «Другая».</li>
+          </ol>
+
+          <div class="mistakes">
+            <h4>⚠️ Частые ошибки</h4>
+            <ul>
+              <li>Хватать лапу и тянуть — собака должна сама предложить движение.</li>
+              <li>Учить сразу обе лапы — сначала одна, потом вторая.</li>
+              <li>Всегда использовать одну и ту же руку — собака привыкнет только к одной стороне.</li>
+              <li>Продолжать, когда собака устала или потеряла интерес.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <div class="checklist">
+          <h4>✅ Чек-лист: команда освоена, если…</h4>
+          <label><input type="checkbox"><span>Собака поднимает лапу, когда рука с лакомством отводится в сторону</span></label>
+          <label><input type="checkbox"><span>Собака кладёт лапу на открытую ладонь по жесту</span></label>
+          <label><input type="checkbox"><span>Команда «Лапа» работает без лакомства в руке</span></label>
+          <label><input type="checkbox"><span>Собака даёт и правую, и левую лапу</span></label>
+        </div>
+      </div>
+    </article>
+
+    <!-- ========== УРОК 3: РЯДОМ ========== -->
+    <article class="lesson" id="heal">
+      <div class="lesson-head">
+        <span class="ico">🚶</span>
+        <div>
+          <h2>Команда «Рядом»</h2>
+          <div class="meta">
+            <span class="chip">⏱ 6:10 видео</span>
+            <span class="chip">🎯 5–10 минут за подход</span>
+            <span class="chip warm">Уровень: базовый</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-grid">
+        <div class="video-player" data-src="videos/heal.mp4">
+          <span class="video-emoji">🦮</span>
+          <span class="video-badge">▶ Видеоурок · 6:10</span>
+          <span class="play"></span>
+          <span class="video-hint">Нажмите, чтобы увидеть, как собака идёт у левой ноги</span>
+        </div>
+
+        <div class="panel">
+          <h3>Как научить по шагам</h3>
+          <ol class="steps-list">
+            <li><b>Тихое место.</b> Начните дома или в пустом дворе. Собака с левой стороны от вас, поводок провисает.</li>
+            <li><b>Лакомство у бедра.</b> Возьмите лакомство в левую руку и держите у левого бедра, на уровне носа собаки.</li>
+            <li><b>Первые шаги.</b> Сделайте 1–2 шага. Если собака идёт у ноги — «Да!» и лакомство. Не требуйте сразу длинной дистанции.</li>
+            <li><b>Увеличивайте расстояние.</b> 3 шага → 5 → 10. Награждайте в движении, а не только на остановке.</li>
+            <li><b>Меняйте темп и повороты.</b> Ускорьтесь, замедлитесь, поверните налево и направо — собака должна держаться рядом.</li>
+            <li><b>Остановка.</b> При остановке собака садится рядом. Отметьте это и наградите.</li>
+            <li><b>Добавляйте раздражители.</b> Другие люди, собаки, запахи. Сначала работайте на расстоянии, потом постепенно приближайтесь.</li>
+          </ol>
+
+          <div class="mistakes">
+            <h4>⚠️ Частые ошибки</h4>
+            <ul>
+              <li>Дёргать поводок — рывок не учит идти рядом, а пугает собаку.</li>
+              <li>Держать лакомство постоянно в руке — собака идёт за едой, а не за вами.</li>
+              <li>Тренироваться только на улице с сильными отвлечениями.</li>
+              <li>Начинать с длинной дистанции — сначала 3 шага, потом больше.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:24px;">
+        <div class="checklist">
+          <h4>✅ Чек-лист: команда освоена, если…</h4>
+          <label><input type="checkbox"><span>Собака идёт у левой ноги 3–5 шагов подряд</span></label>
+          <label><input type="checkbox"><span>Держится рядом на поворотах и при смене темпа</span></label>
+          <label><input type="checkbox"><span>Останавливается и садится рядом с вами</span></label>
+          <label><input type="checkbox"><span>Работает на улице при отвлекающих факторах</span></label>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ ОБЩИЕ ПРАВИЛА ============ -->
+<section id="rules" style="background:#FFF6EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div style="max-width:660px;margin:0 auto 40px;text-align:center;">
+      <span class="eyebrow">Чтобы получалось быстрее</span>
+      <h2>Четыре правила тренировки</h2>
+      <p style="color:var(--muted);margin:0;">Они важнее, чем количество повторений.</p>
+    </div>
+
+    <div class="rules">
+      <article class="rule">
+        <div class="ico">⏱</div>
+        <h3>Коротко, но часто</h3>
+        <p>3–5 минут за подход, 2–3 раза в день. Короткие регулярные занятия эффективнее одного длинного.</p>
+      </article>
+      <article class="rule">
+        <div class="ico">🎁</div>
+        <h3>Награждайте вовремя</h3>
+        <p>Лакомство должно появиться в ту же секунду, когда собака сделала нужное движение.</p>
+      </article>
+      <article class="rule">
+        <div class="ico">🗣</div>
+        <h3>Команда — один раз</h3>
+        <p>Не повторяйте слово много раз. Сказали один раз — дайте собаке подумать и помочь жестом.</p>
+      </article>
+      <article class="rule">
+        <div class="ico">🤝</div>
+        <h3>Без наказаний</h3>
+        <p>Ошибка — это не повод ругать. Просто вернитесь на шаг назад и усложняйте медленнее.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="start" style="padding-top:clamp(56px,7vw,88px);">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Готовы заниматься дальше?</h2>
+      <p>Откройте полную программу: 50 видеоуроков, персональный план и поддержка кинолога в чате.</p>
+      <div class="cta-actions">
+        <a href="login.html" class="btn btn-primary">Начать бесплатно →</a>
+        <a href="index.html#courses" class="btn btn-ghost">Все программы</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark">🐾</span> DogStars</a>
+        <p>Помогаем владельцам собак выстраивать спокойные и доверительные отношения с питомцем — без насилия и стресса.</p>
+      </div>
+      <div>
+        <h4>Обучение</h4>
+        <div class="foot-links">
+          <a href="training.html">Первые команды</a>
+          <a href="online-learning.html">Онлайн-обучение</a>
+          <a href="psychology.html">Отдых и психология</a>
+          <a href="index.html#courses">Программы</a>
+        </div>
+      </div>
+      <div>
+        <h4>О проекте</h4>
+        <div class="foot-links">
+          <a href="index.html#features">Почему мы</a>
+          <a href="index.html#reviews">Отзывы</a>
+          <a href="index.html#faq">Вопросы</a>
+          <a href="login.html">Войти в кабинет</a>
+        </div>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <div class="foot-links">
+          <a href="mailto:hello@dogstars.ru">hello@dogstars.ru</a>
+          <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+          <a href="#">Telegram</a>
+          <a href="#">ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DogStars. Все права защищены.</span>
+      <span>Политика конфиденциальности · Условия использования</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ---------- Мобильное меню ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Переключение уроков ---------- */
+  const tabs = document.querySelectorAll('.lesson-tab');
+  const lessons = document.querySelectorAll('.lesson');
+
+  function activate(id){
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.lesson === id));
+    lessons.forEach(l => l.classList.toggle('active', l.id === id));
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activate(tab.dataset.lesson);
+      document.getElementById('lessons').scrollIntoView({behavior:'smooth', block:'start'});
+      history.replaceState(null, '', '#' + tab.dataset.lesson);
+    });
+  });
+
+  // Открыть нужный урок по хэшу (#sit / #paw / #heal)
+  const startId = location.hash.replace('#','');
+  if (['sit','paw','heal'].includes(startId)) activate(startId);
+
+  /* ---------- Видео: клик -> плеер ---------- */
+  document.querySelectorAll('.video-player').forEach(player => {
+    player.addEventListener('click', () => {
+      if (player.classList.contains('playing')) return;
+      const src = player.dataset.src;
+      player.classList.add('playing');
+      player.innerHTML = '<video controls autoplay playsinline src="' + src + '"></video>';
+      const video = player.querySelector('video');
+
+      video.addEventListener('error', () => {
+        player.classList.remove('playing');
+        player.innerHTML =
+          '<div class="video-fallback">' +
+            '<span>🎬</span>' +
+            '<p>Видеоурок скоро появится. Пока воспользуйтесь пошаговой инструкцией справа — она полностью повторяет видео.</p>' +
+          '</div>';
+      });
+    });
+  });
+
+  /* ---------- Прогресс по чек-листам ---------- */
+  const checks = document.querySelectorAll('.checklist input[type="checkbox"]');
+  const bar = document.getElementById('progressBar');
+  const label = document.getElementById('progressLabel');
+
+  function updateProgress(){
+    const done = [...checks].filter(c => c.checked).length;
+    const pct = checks.length ? Math.round(done / checks.length * 100) : 0;
+    bar.style.width = pct + '%';
+    label.textContent = done + ' из ' + checks.length + ' шагов пройдено';
+  }
+
+  checks.forEach(c => c.addEventListener('change', updateProgress));
+  updateProgress();
+</script>
+</body>
+</html>
